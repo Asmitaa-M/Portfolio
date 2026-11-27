@@ -20,15 +20,16 @@ export const profile = {
     "Portfolio of Asmitaa, a B.Tech Artificial Intelligence and Data Science student building practical software and machine learning projects with Python, FastAPI and Next.js.",
 };
 
+
+
 export const links = {
-  github: "https://github.com/AsmitaaHub",
-  /** TODO: replace null with your full LinkedIn URL, e.g. "https://www.linkedin.com/in/your-handle" */
-  linkedin: null as string | null,
-  /** TODO: replace null with your real email address, e.g. "name@example.com" */
-  email: null as string | null,
-  /** Put your PDF at public/resume/Asmitaa_Resume.pdf (or change this path). */
+  github: "https://github.com/Asmitaa-M",
+  linkedin: "https://www.linkedin.com/in/asmitaa-m-a3b83b380/",
+  email: "asmitaa2411@gmail.com",
   resumePath: "resume/Asmitaa_Resume.pdf",
 };
+
+
 
 export const navItems = [
   { id: "about", label: "About" },
