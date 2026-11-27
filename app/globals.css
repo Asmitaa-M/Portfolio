@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 250 250 249;
+  --surface: 255 255 255;
+  --fg: 24 24 27;
+  --muted: 82 82 91;
+  --line: 228 228 231;
+  --accent: 79 70 229;
+  --accent-fg: 255 255 255;
+  --accent2: 14 116 144;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: 10 10 12;
+  --surface: 22 22 28;
+  --fg: 244 244 245;
+  --muted: 161 161 170;
+  --line: 42 42 50;
+  --accent: 129 140 248;
+  --accent-fg: 10 10 12;
+  --accent2: 34 211 238;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-bg font-sans text-fg antialiased;
+  }
+
+  ::selection {
+    background: rgb(var(--accent) / 0.3);
+  }
+}
+
+@layer components {
+  .text-gradient {
+    @apply bg-gradient-to-r from-accent via-accent2 to-accent bg-clip-text text-transparent;
+    background-size: 200% auto;
+  }
+
+  .site-backdrop {
+    background:
+      radial-gradient(60rem 40rem at 15% -10%, rgb(var(--accent) / 0.16), transparent 60%),
+      radial-gradient(50rem 36rem at 95% 10%, rgb(var(--accent2) / 0.1), transparent 60%);
+  }
+
+  .site-grid {
+    background-image:
+      linear-gradient(rgb(var(--fg) / 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--fg) / 0.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse at 50% 0%, black 20%, transparent 70%);
+    -webkit-mask-image: radial-gradient(ellipse at 50% 0%, black 20%, transparent 70%);
+  }
+}
+
+/* Hero graphic animations */
+.flow-line {
+  stroke-dasharray: 5 9;
+  animation: flow 2.8s linear infinite;
+}
+
+.node-glow {
+  animation: node-pulse 3.2s ease-in-out infinite;
+}
+
+.float-chip {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+@keyframes node-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .flow-line,
+  .node-glow,
+  .float-chip {
+    animation: none;
+  }
+}
