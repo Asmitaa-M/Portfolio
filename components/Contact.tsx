@@ -69,28 +69,22 @@ export function Contact({ resumeAvailable }: { resumeAvailable: boolean }) {
             external
             icon={<GithubIcon className="h-5 w-5" />}
             label="GitHub"
-            value="github.com/AsmitaaHub"
+            value="https://github.com/Asmitaa-M"
           />
           <ContactCard
             href={links.linkedin}
             external
             icon={<LinkedinIcon className="h-5 w-5" />}
             label="LinkedIn"
-            value={links.linkedin ? "View profile" : "Coming soon"}
+            value="https://www.linkedin.com/in/asmitaa-m-a3b83b380/"
           />
           <ContactCard
             href={links.email ? `mailto:${links.email}` : null}
             icon={<Mail className="h-5 w-5" aria-hidden="true" />}
             label="Email"
-            value={links.email ?? "Coming soon"}
+            value="asmitaa2411@gmail.com"
           />
-          <ContactCard
-            href={resumeAvailable ? resumeHref() : null}
-            download
-            icon={<Download className="h-5 w-5" aria-hidden="true" />}
-            label="Resume"
-            value={resumeAvailable ? "Download PDF" : "Coming soon"}
-          />
+          
         </div>
       </Reveal>
     </Section>
